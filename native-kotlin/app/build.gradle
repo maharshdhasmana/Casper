@@ -1,0 +1,79 @@
+import java.util.Properties
+
+plugins {
+  id "com.android.application"
+  id "org.jetbrains.kotlin.android"
+}
+
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+  keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
+def releaseStoreFile = System.getenv("CASPER_KEYSTORE_PATH") ?: keystoreProperties.getProperty("storeFile")
+def releaseStorePassword = System.getenv("CASPER_KEYSTORE_PASSWORD") ?: keystoreProperties.getProperty("storePassword")
+def releaseKeyAlias = System.getenv("CASPER_KEY_ALIAS") ?: keystoreProperties.getProperty("keyAlias")
+def releaseKeyPassword = System.getenv("CASPER_KEY_PASSWORD") ?: keystoreProperties.getProperty("keyPassword")
+def hasReleaseSigning = releaseStoreFile && releaseStorePassword && releaseKeyAlias && releaseKeyPassword
+
+android {
+  namespace "com.bikehack.nativebridge"
+  compileSdk 36
+
+  defaultConfig {
+    applicationId "com.bikehack.nativebridge"
+    minSdk 26
+    targetSdk 36
+    versionCode 1
+    versionName "1.0.0"
+  }
+
+  dependenciesInfo {
+    includeInApk = false
+    includeInBundle = false
+  }
+
+  signingConfigs {
+    if (hasReleaseSigning) {
+      release {
+        storeFile rootProject.file(releaseStoreFile)
+        storePassword releaseStorePassword
+        keyAlias releaseKeyAlias
+        keyPassword releaseKeyPassword
+      }
+    }
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_11
+    targetCompatibility JavaVersion.VERSION_11
+  }
+
+  kotlinOptions {
+    jvmTarget = "11"
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled true
+      shrinkResources true
+      proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+      if (hasReleaseSigning) {
+        signingConfig signingConfigs.release
+      }
+    }
+  }
+
+  applicationVariants.configureEach { variant ->
+    if (variant.buildType.name == "release") {
+      variant.outputs.configureEach { output ->
+        output.outputFileName = "Casper-v${defaultConfig.versionName}.apk"
+      }
+    }
+  }
+}
+
+dependencies {
+  testImplementation "junit:junit:4.13.2"
+}

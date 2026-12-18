@@ -1,0 +1,5 @@
+Initial public release v1.0.0:
+- Google Maps turn-by-turn navigation bridge with roundabouts, ETA, and distance scaling
+- Bike handlebar media and call controls
+- Automatic bike registration and Bluetooth-on reconnect
+- 100% offline with zero internet permissions or third-party trackers

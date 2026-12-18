@@ -1,0 +1,25 @@
+# Android / Gradle / IDE
+.gradle/
+.idea/
+.kotlin/
+build/
+**/build/
+local.properties
+*.iml
+*.hprof
+
+# Release signing (keep private - never commit!)
+*.jks
+*.keystore
+keystore.properties
+*.apk
+*.aab
+
+# Local reverse-engineering & tools (never commit proprietary files)
+research/
+tools/
+native-kotlin/flac-player/
+native-kotlin/app/*.conf
+native-kotlin/app/*.olf
+*bounds*
+

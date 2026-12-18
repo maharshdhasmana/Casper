@@ -1,0 +1,8 @@
+Casper is an open-source, 100% offline Bluetooth Low Energy (BLE) bridge for Bajaj Pulsar / Dominar smart digital instrument clusters (including the Pulsar NS400Z).
+
+Features:
+* Google Maps Turn-by-Turn navigation on your bike cluster (maneuver icons, roundabouts with exit numbers, distance units, blinking turn alerts, and real ETA)
+* Music metadata sync and full bike handlebar media controls (play, pause, next, previous, stop, and volume)
+* Caller ID, incoming/active call status, automatic missed-call alerts, and answer/reject from the bike controls
+* App and SMS notification alerts (e.g., WhatsApp)
+* Persistent foreground service with automatic bike registration, Bluetooth-on auto-reconnect, and zero internet permissions or analytics
