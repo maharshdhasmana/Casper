@@ -31,9 +31,3 @@ From `native-kotlin/`:
 - If `keystore.properties` (or `CASPER_KEYSTORE_PATH` / `CASPER_KEYSTORE_PASSWORD` / `CASPER_KEY_ALIAS` / `CASPER_KEY_PASSWORD`) is present, Gradle signs `app/build/outputs/apk/release/Casper-v1.0.0.apk`.
 - Without a keystore file, Gradle produces a clean unsigned release APK (compatible with F-Droid reproducible/source builds, with `dependenciesInfo` disabled).
 
-## Publishing on GitHub Releases & F-Droid / IzzyOnDroid
-
-1. **Keep secrets private:** `casper-release.jks` and `keystore.properties` are gitignored—never commit them. Back up `casper-release.jks` safely so you can sign future updates with the same key.
-2. **GitHub Releases:** Tag a release (`git tag v1.0.0`) and upload `app/build/outputs/apk/release/Casper-v1.0.0.apk` along with its SHA-256 checksum.
-3. **IzzyOnDroid (fastest F-Droid-compatible repo):** Once your GitHub Release APK is live, you can request inclusion in the IzzyOnDroid repo (works directly with your signed GitHub Release APK + `fastlane/metadata/android/`).
-4. **Official F-Droid:** Submit a merge request to `fdroiddata` pointing to the `native-kotlin` Gradle root (`subdir: native-kotlin`). This project already includes `LICENSE`, `fastlane/metadata/android/en-US/`, `dependenciesInfo { includeInApk = false }`, and zero proprietary dependencies.
